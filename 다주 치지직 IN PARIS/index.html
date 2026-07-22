@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chzzk IN PARIS EWC Viewer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <audio id="bgm" src="assets/BGM.mp3" loop preload="auto"></audio>
+
+    <div class="background" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+
+    <div class="audio-controls">
+      <button class="settings-button" id="settingsButton" type="button" aria-label="Settings" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Zm8.8 3.4c0-.4 0-.7-.1-1.1l2-1.5-2-3.5-2.4 1a9.2 9.2 0 0 0-1.9-1.1L16 3.2h-4l-.4 2.6a9.2 9.2 0 0 0-1.9 1.1l-2.4-1-2 3.5 2 1.5a8.8 8.8 0 0 0 0 2.2l-2 1.5 2 3.5 2.4-1a9.2 9.2 0 0 0 1.9 1.1l.4 2.6h4l.4-2.6a9.2 9.2 0 0 0 1.9-1.1l2.4 1 2-3.5-2-1.5c.1-.4.1-.7.1-1.1Z" />
+        </svg>
+      </button>
+
+      <aside class="settings-panel" id="settingsPanel" aria-label="Audio settings">
+        <label class="volume-row" for="volumeSlider">
+          <span>&#48380;&#47492;</span>
+          <strong id="volumeValue">70%</strong>
+        </label>
+        <input id="volumeSlider" class="volume-slider" type="range" min="0" max="100" value="70" />
+        <button class="sound-button" id="soundButton" type="button">&#51020;&#50501; ON</button>
+      </aside>
+    </div>
+
+    <section class="intro-screen" id="introScreen" aria-hidden="true">
+      <img class="intro-logo" src="assets/logo.png" alt="" />
+    </section>
+
+    <section class="home-screen" id="homeScreen" aria-label="Start screen">
+      <img class="home-logo" src="assets/logo.png" alt="Chzzk IN PARIS" />
+      <button class="replay-button" id="replayButton" type="button">&#47784;&#50500;&#48372;&#44592;</button>
+    </section>
+
+    <main class="viewer-screen" id="viewerScreen" aria-label="PDF viewer" aria-hidden="true">
+      <header class="topbar">
+        <div class="top-left">
+          <img class="brand" src="assets/logo.png" alt="Chzzk IN PARIS" />
+        </div>
+        <div class="top-right">
+          <div class="counter">
+            <span id="currentPage">1</span>
+            <span>/</span>
+            <span id="totalPages">56</span>
+          </div>
+          <button class="home-button" id="homeButton" type="button">&#52376;&#51020;&#51004;&#47196;</button>
+        </div>
+      </header>
+
+      <button class="nav-button nav-left" id="prevButton" type="button" aria-label="Previous page">
+        <span aria-hidden="true">&lt;</span>
+      </button>
+
+      <section class="stage" aria-live="polite">
+        <img id="pageImage" class="page-image" src="assets/pages/page-01.png" alt="PDF page 1" />
+      </section>
+
+      <button class="nav-button nav-right" id="nextButton" type="button" aria-label="Next page">
+        <span aria-hidden="true">&gt;</span>
+      </button>
+
+      <footer class="filmstrip" id="filmstrip" aria-label="Page picker"></footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
